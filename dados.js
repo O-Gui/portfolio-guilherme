@@ -16,6 +16,8 @@ const tecnologias = [
   'NestJS','Prisma','PostgreSQL','MySQL','Docker','Git','GitHub','VS Code',
   'Power Automate','n8n','Power BI','Figma','Photoshop','Illustrator'
 ]
-const bio = `Sou Guilherme, estudante de Engenharia de Software e desenvolvedor apaixonado por tecnologia, arte e criatividade. Desenvolvo sites e aplicativos e, mais recentemente, comecei a explorar o universo do desenvolvimento de jogos, combinando programação e design para criar experiências digitais com identidade própria.
+const bio = `Sou Guilherme, estudante de Engenharia de Software na Universidade Católica de Brasília (UCB). Desenvolvo sites, aplicativos e automações de processos e, recentemente, comecei a explorar a criação de jogos.
 
-Minha trajetória também passa pelo design gráfico, pela ilustração e pela edição de vídeo, habilidades que influenciam diretamente a maneira como idealizo e desenvolvo meus projetos.`
+Tenho interesse em inteligência artificial e novas tecnologias, e procuro aprender continuamente, aplicando esse conhecimento em projetos autorais e profissionais.
+
+Também sou técnico em Design Gráfico pela Seven Computação Gráfica, com experiência em design, ilustração e edição de vídeo. Essa base criativa influencia a forma como idealizo e desenvolvo meus projetos, unindo programação, olhar visual e, hoje, ferramentas de IA.`

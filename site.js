@@ -25,39 +25,78 @@ function aplicarCapa(el, capa) {
 function detalhes({nome,texto,capa,url}) {
   aplicarCapa($('#capa'), capa)
   $('#titulo').textContent = nome
-  $('dialog p').textContent = texto
+  $('#descricao').replaceChildren(...texto.split('\n\n').map(paragrafo => {
+    const p = document.createElement('p')
+    p.textContent = paragrafo
+    return p
+  }))
   $('#externo').hidden = !url
   $('#externo').href = url || ''
   modal.showModal()
+  $('.corpo-modal').scrollTop = 0
+  $('#fechar').focus({preventScroll:true})
 }
-const movimentoBanner = matchMedia('(any-hover:hover) and (prefers-reduced-motion:no-preference)')
+const reduzir = matchMedia('(prefers-reduced-motion: reduce)')
+const toque = matchMedia('(hover: none), (pointer: coarse)')
+
+function refletir(alvo) {
+  if (reduzir.matches || document.hidden || modal.open || alvo.classList.contains('brilho')) return
+  if (alvo.classList.contains('troca')) {
+    // Espelha as letras já medidas sem alterar a pintura do texto original.
+    const luz = document.createElement('i')
+    luz.className = 'luz-texto'
+    luz.setAttribute('aria-hidden','true')
+    for (const palavra of alvo.children) luz.append(palavra.cloneNode(true))
+    alvo.append(luz)
+  }
+  alvo.classList.add('brilho')
+  setTimeout(() => apagarReflexo(alvo), 1020)
+}
+function apagarReflexo(alvo) {
+  alvo.classList.remove('brilho')
+  alvo.querySelector('.luz-texto')?.remove()
+}
 function prepararBanner(card) {
   const arte = card.querySelector('.art')
   function mover(event) {
-    if (!movimentoBanner.matches || event.pointerType !== 'mouse') return
+    if (event.pointerType !== 'mouse' || reduzir.matches) return
     const box = card.getBoundingClientRect()
     const x = 2 * (event.clientX - box.left) / box.width - 1
     const y = Math.min(1, 2 * (event.clientY - box.top) / arte.offsetHeight - 1)
     arte.style.setProperty('--yaw', x * 5 + 'deg')
     arte.style.setProperty('--pitch', -y * 4 + 'deg')
     arte.style.setProperty('--roll', x * 1.4 + 'deg')
-    arte.classList.add('ativa')
   }
-  const parar = () => arte.classList.remove('ativa')
-  card.addEventListener('pointerenter', mover)
+  const parar = () => card.classList.remove('mouse','pressionado')
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return
+    card.classList.add('mouse')
+    mover(event)
+    refletir(arte)
+  })
   card.addEventListener('pointermove', mover)
+  card.addEventListener('pointerdown', event => {
+    if (event.button === 0) card.classList.add('pressionado')
+  })
+  card.addEventListener('pointerup', () => card.classList.remove('pressionado'))
   card.addEventListener('pointerleave', parar)
   card.addEventListener('pointercancel', parar)
   window.addEventListener('blur', parar)
-  movimentoBanner.addEventListener('change', parar)
 }
 function listar(lista, grade) {
   lista.forEach(item => {
     const card = document.createElement('button')
-    card.innerHTML = '<div class="art"></div><h3></h3><small></small>'
-    aplicarCapa(card.firstChild, item.banner || item.capa)
-    card.querySelector('h3').textContent = item.curto || item.nome
-    card.lastChild.textContent = item.tipo || ''
+    card.innerHTML = `<span class="cartao">
+      <span class="art"></span>
+      <span class="legenda">
+        <strong></strong>
+        ${item.tipo ? '<small></small>' : ''}
+        <span class="selo">${item.id ? 'Ver projeto' : 'Explorar'} <span aria-hidden="true">↗</span></span>
+      </span>
+    </span>`
+    aplicarCapa(card.querySelector('.art'), item.banner || item.capa)
+    card.querySelector('strong').textContent = item.curto || item.nome
+    if (item.tipo) card.querySelector('small').textContent = item.tipo
     card.onclick = () => {
       if (item.id) location.href = 'projeto.html#' + item.id
       else if (item.galeria) location.href = 'galeria.html#' + item.galeria
@@ -144,4 +183,69 @@ function medirLetras() {
 document.fonts.ready.then(medirLetras)
 new ResizeObserver(medirLetras).observe(document.querySelector('h1'))
 
+// Uma passagem por alvo a cada nove segundos. O hover usa a mesma camada de luz.
+const alvos = [...document.querySelectorAll('.troca, .grid .art')]
+let ciclo, atrasos = []
+function cascata() {
+  atrasos = alvos.map((alvo,i) => setTimeout(() => {
+    const rect = alvo.getBoundingClientRect()
+    if (rect.bottom > 0 && rect.top < innerHeight) refletir(alvo)
+  }, 600 + i * 650))
+}
+function atualizarLuzes() {
+  clearInterval(ciclo)
+  atrasos.forEach(clearTimeout)
+  if (document.hidden || reduzir.matches) {
+    alvos.forEach(apagarReflexo)
+    return
+  }
+  cascata()
+  ciclo = setInterval(cascata,9000)
+}
+document.addEventListener('visibilitychange', atualizarLuzes)
+reduzir.addEventListener('change', atualizarLuzes)
+atualizarLuzes()
 
+// A posição é medida no botão imóvel. A pequena margem evita trocas na divisa.
+const cards = [...document.querySelectorAll('.grid button')]
+let atual = null, quadro = 0
+function atualizarCentro() {
+  quadro = 0
+  const centro = innerHeight / 2
+  const limite = centro * .55
+  let escolhido = null, menor = Infinity, desvio = 0
+  if (toque.matches && !document.hidden) {
+    for (const card of cards) {
+      const {top,bottom,height} = card.getBoundingClientRect()
+      const visivel = Math.min(innerHeight,bottom) - Math.max(0,top)
+      const distancia = (top + bottom) / 2 - centro
+      if (visivel < height * .6 || Math.abs(distancia) > limite) continue
+      const peso = Math.abs(distancia) - (card === atual ? 12 : 0)
+      if (peso < menor) {
+        escolhido = card
+        menor = peso
+        desvio = distancia
+      }
+    }
+  }
+  if (escolhido !== atual) {
+    atual?.classList.remove('central')
+    atual = escolhido
+    atual?.classList.add('central')
+  }
+  if (atual) atual.style.setProperty('--angulo', (desvio / limite * 3).toFixed(2) + 'deg')
+}
+function agendarCentro() {
+  if (!quadro) quadro = requestAnimationFrame(atualizarCentro)
+}
+function configurarToque() {
+  window.removeEventListener('scroll',agendarCentro)
+  if (toque.matches) window.addEventListener('scroll',agendarCentro,{passive:true})
+  agendarCentro()
+}
+toque.addEventListener('change',configurarToque)
+window.addEventListener('resize',agendarCentro)
+window.addEventListener('pageshow',agendarCentro)
+document.addEventListener('visibilitychange',agendarCentro)
+document.fonts.ready.then(agendarCentro)
+configurarToque()
