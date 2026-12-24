@@ -2,7 +2,7 @@ const filmes = [
   {nome:'Medicina Pet', tipo:'Institucional · 2021', id:'5fvSUpaXppI', tempo:'0:30'},
   {nome:'SP Cursos', tipo:'Institucional · 2023', id:'2SzBMWbtcPs', tempo:'0:18'},
   {nome:'Yuta — O mais honrado', tipo:'Edit', id:'AbynRvdt7nI', tempo:'1:09'},
-  {nome:'Toxic', tipo:'Lyric video · BoyWithUke', id:'jSvzQ3uvBaQ', tempo:'1:34', previa:true}
+  {nome:'Toxic', tipo:'Lyric video · BoyWithUke', id:'jSvzQ3uvBaQ', tempo:'1:34'}
 ]
 function montarVideos(main) {
   const area = document.createElement('section')
