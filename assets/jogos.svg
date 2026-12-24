@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 400" width="700" height="800">
+<defs>
+<pattern id="dot" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".85" fill="#f4f2ea" opacity=".33"/></pattern>
+<filter id="paper"><feTurbulence baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+<path id="star" d="M0 -23Q2 -2 23 0Q2 2 0 23Q-2 2 -23 0Q-2 -2 0 -23" fill="#ceff00"/>
+</defs>
+<rect width="350" height="400" fill="#1b1b1b"/>
+<rect width="350" height="400" fill="url(#dot)"/>
+<path stroke="#f4f2ea" stroke-width="2" d="M18 26H34M26 18V34M316 26H332M324 18V34M18 374H34M26 366V382M316 374H332M324 366V382"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<circle cx="175" cy="203" r="128" fill="none" stroke="#ceff00" stroke-width="2" stroke-dasharray="4 9"/>
+<use href="#star" x="78" y="88"/><use href="#star" x="296" y="287"/>
+<use href="#star" transform="translate(46 125) scale(.5)"/>
+<path d="M157 156C143 98 234 98 208 58S119 76 152 90S274 76 265 -6" fill="none" stroke="#f4f2ea" stroke-width="6"/>
+<g transform="rotate(-12 175 200)">
+<path id="pad" d="M105 133Q65 133 54 184L36 261Q26 308 66 308Q85 308 104 281L129 246H221L246 281Q265 308 284 308Q324 308 314 261L296 184Q285 133 245 133Z" transform="translate(0 9)" fill="#ceff00" stroke="#ceff00" stroke-width="5"/>
+<use href="#pad" transform="translate(0 -12)" style="filter:brightness(0)"/>
+<path d="M105 130Q65 130 54 181L36 258Q26 305 66 305Q85 305 104 278L129 243H221L246 278Q265 305 284 305Q324 305 314 258L296 181Q285 130 245 130Z" fill="#f4f2ea" stroke="#101010" stroke-width="6"/>
+<path d="M93 156H113V176H133V196H113V216H93V196H73V176H93Z" fill="#101010"/>
+<g fill="#101010"><circle cx="245" cy="163" r="11"/><circle cx="268" cy="186" r="11"/><circle cx="245" cy="209" r="11"/></g>
+<circle cx="222" cy="186" r="10" fill="#ceff00" stroke="#101010" stroke-width="4"/>
+<path d="M157 207H167M182 207H192" stroke="#101010" stroke-width="7"/>
+</g></g>
+<rect width="350" height="400" filter="url(#paper)" opacity=".15" style="mix-blend-mode:multiply"/>
+</svg>

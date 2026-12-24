@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 400" width="700" height="800">
+<defs>
+<pattern id="dot" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".85" fill="#101010" opacity=".33"/></pattern>
+<filter id="paper"><feTurbulence baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+<path id="star" d="M0 -23Q2 -2 23 0Q2 2 0 23Q-2 2 -23 0Q-2 -2 0 -23" fill="#f4f2ea"/>
+</defs>
+<rect width="350" height="400" fill="#ceff00"/>
+<rect width="350" height="400" fill="url(#dot)"/>
+<path stroke="#101010" stroke-width="2" d="M18 26H34M26 18V34M316 26H332M324 18V34M18 374H34M26 366V382M316 374H332M324 366V382"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(11 175 200)">
+<rect x="105" y="62" width="158" height="286" rx="30" fill="#101010"/>
+<rect x="97" y="53" width="158" height="286" rx="30" fill="#f4f2ea" stroke="#101010" stroke-width="6"/>
+<rect x="147" y="67" width="57" height="13" rx="7" fill="#101010"/>
+<path d="M153 323H199" stroke="#101010" stroke-width="5"/>
+<g fill="#101010"><rect x="116" y="98" width="54" height="54" rx="14"/><rect x="182" y="98" width="54" height="54" rx="14"/>
+<rect x="116" y="164" width="54" height="54" rx="14"/><rect x="182" y="164" width="54" height="54" rx="14"/>
+<rect x="116" y="231" width="120" height="68" rx="14"/></g>
+<circle cx="143" cy="125" r="12" fill="#ceff00"/>
+<use href="#star" transform="translate(209 125) scale(.78)"/>
+<path d="M133 191H153M143 181V201M199 191H219M199 183H219M199 199H219" stroke="#ceff00" stroke-width="4"/>
+<path d="M135 253H183M135 266H217M135 279H198" stroke="#f4f2ea" stroke-width="5"/>
+</g>
+<g transform="rotate(-12 85 194)">
+<rect x="39" y="154" width="88" height="84" rx="21" stroke="#ceff00" stroke-width="5" fill="#101010"/>
+<path d="M91 163L58 201H79L72 228L108 188H86Z" fill="#ceff00"/></g>
+<g transform="rotate(-8 271 215)">
+<path d="M240 183H300Q312 183 312 195V222Q312 234 300 234H270L244 251V234Q228 234 228 221V195Q228 183 240 183Z" fill="#f4f2ea" stroke="#101010" stroke-width="5"/>
+<path d="M251 209h1m18 0h1m18 0h1" stroke="#101010" stroke-width="8"/></g>
+<path d="M69 106V80M53 111L38 93M84 111L95 94" stroke="#101010" stroke-width="4"/>
+</g>
+<rect width="350" height="400" filter="url(#paper)" opacity=".15" style="mix-blend-mode:multiply"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="248" viewBox="0 0 308 124">
+<defs>
+ <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".85" fill="#777"/></pattern>
+ <filter id="grain"><feTurbulence baseFrequency=".72" numOctaves="3"/></filter>
+</defs>
+<rect width="308" height="124" fill="#111"/>
+<rect width="308" height="124" fill="url(#grid)"/>
+<g transform="rotate(-9 154 62)" stroke="#ceff00" stroke-width="3" fill="#111">
+ <path d="M-20 62H144M172 62H187Q199 62 199 50V43Q199 31 211 31H330M187 62Q199 62 199 74V81Q199 93 211 93H330" fill="none"/>
+ <rect x="33" y="37" width="50" height="50" rx="10"/>
+ <path d="M44 52H72V72H44ZM44 52L58 64 72 52" stroke="#fff" stroke-linejoin="round"/>
+ <rect x="118" y="30" width="64" height="64" rx="14" fill="#ceff00"/>
+ <path d="M155 39L132 66H148L143 85 168 56H152Z" fill="#111" stroke="#111"/>
+ <rect x="228" y="10" width="42" height="42" rx="9"/>
+ <path d="M239 30L247 38 260 23" fill="none" stroke="#fff"/>
+ <rect x="228" y="72" width="42" height="42" rx="9"/>
+ <path d="M239 85H259M239 93H259M239 101H252" stroke="#fff"/>
+</g>
+<rect width="308" height="124" filter="url(#grain)" opacity=".17"/>
+</svg>
