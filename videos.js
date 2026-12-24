@@ -26,7 +26,12 @@ function montarVideos(main) {
       capa.alt = filme.nome+' — prévia do lyric video'
       tela.append(capa)
       const aviso = document.createElement('p')
-      aviso.textContent = 'Toxic · Apenas prévia'
+      const link = document.createElement('a')
+      link.href = 'https://www.youtube.com/watch?v=' + filme.id
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.textContent = 'Assistir no YouTube ↗'
+      aviso.append(link)
       tela.append(aviso)
     } else if(location.protocol==='file:'){
       const aviso = document.createElement('p')
