@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+body{margin:0;background:#1e1f33;color:#cdeff7;text-align:center;font:700 4.6vw Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:filter .16s,scale .16s}
+button:hover:enabled{filter:brightness(1.25)}
+button:active:enabled{scale:.96}
+button:focus-visible{outline:2px solid white;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+main{height:100vh;position:relative}
+.menu,.result{background:url(img/bg-left-menu.png) left 2% center/35% auto no-repeat,url(img/bg-right-menu.png) right 2% center/35% auto no-repeat;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4vw}
+.menu:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#76fcff 0.22vw,transparent .44vw) 0 0/31vw 37vw;pointer-events:none;opacity:.35;animation:float 8s linear infinite}
+@keyframes float{to{background-position:0 -37vw}}
+.logo{width:65%;height:32%;object-fit:contain;animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes pulse{to{scale:1.035;filter:drop-shadow(0 0 2vw #66ffff55)}}
+.tile{display:flex;align-items:center;justify-content:center;gap:3vw;width:68vw;aspect-ratio:265/82;background:url(img/botao-menu-azul.png) center/contain no-repeat;color:#4fd1e3;font-size:5.6vw;text-shadow:0 0 3vw currentColor;letter-spacing:.18vw}
+.tile img{width:8vw}
+.play{font-size:7vw}
+.credits{background-image:url(img/botao-menu-roxo.png);color:#b79bd6}
+.reset{width:45vw;aspect-ratio:176/68;background-image:url(img/botao-menu-reset.png);color:#b6ff7a;font-size:5vw;opacity:.8}
+dialog{width:87%;max-width:none;border:2px solid #4fd1e3;border-radius:4vw;padding:6vw;background:#1e1f33;color:inherit;line-height:1.5}
+dialog::backdrop{background:#000b}
+dialog h2{font-size:6vw;margin:0 0 5vw}
+dialog small{display:block;margin-top:5vw;color:#b79bd6}
+dialog .tile{margin:3vw auto 0}
+dialog .action{margin:2vw;padding:2vw;color:#4fd1e3;font-size:4vw}
+dialog .action:last-child{color:#ffa6a6}
+header{position:relative;display:grid;place-items:center;height:15vw;background:#0a0a24;border-bottom:1px solid #173c55;font-size:5.6vw;letter-spacing:.25vw}
+.back{position:absolute;left:2vw;top:0;height:100%;width:14vw;color:#7c86ff;font:9vw Arial}
+.levels{overflow:auto;scrollbar-width:none}
+.level{margin:4.6vw auto 0;width:88%;aspect-ratio:358/96;background:url(img/botao-list-verde.png) center/contain no-repeat;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;font-size:5vw;color:#9ef7a8;text-shadow:0 0 3vw #2ee6b8}
+.level>img{width:10vw}
+.locked{background-image:url(img/botao-list-vermelho.png);color:#f0605c;text-shadow:0 0 3vw #e8512f}
+.soon{opacity:.62;justify-content:space-around}
+.stars{display:flex;align-items:center;gap:.6vw}
+.stars img{width:5vw}
+.off{filter:grayscale(1);opacity:.25}
+.field{display:flex;flex-direction:column}
+.field header{background:url(img/headline.png) center top/cover;height:15vw}
+.meter{width:96%;aspect-ratio:9.5;background:url(img/aura-bar.png) center/100% 100%;margin:2vw auto;position:relative}
+.meter div{position:absolute;inset:20% 2.4%;border-radius:9vw;background:#101127;padding:2px}
+.meter i{display:block;height:100%;background:#e9d45f;border-radius:inherit;transform-origin:left;transform:scaleX(0);transition:transform .14s}
+.tracks{display:flex;justify-content:center;flex:1;gap:18vw;overflow:hidden}
+.lane{width:29vw;background:#292a40;position:relative}
+.target,.note{position:absolute;left:50%;top:64%;width:100%;translate:-50% -50%}
+.target{z-index:2;border-radius:50%}
+.note{width:59%;aspect-ratio:95/118;top:0}
+.note img{width:100%;position:absolute;inset:0}
+.note img:first-child{transform:translateY(-76%)}
+footer{height:19vw;display:grid;place-items:center;color:#5cd3e0;font-size:5.6vw;background:linear-gradient(#0c0c27bc,#0c0c27bc),url(img/backgroundlines-fase.png) center/cover}
+.result{gap:0}
+.result .stars{height:20%;gap:2vw}
+.result .stars img{width:21vw}
+.result .stars img:nth-child(2){transform:translateY(-5vw)}
+.reward{height:21%;display:grid;place-items:center;color:#ffdb4d;font-size:7.3vw}
+.reward img{width:59vw;animation:pulse .8s alternate infinite}
+.board{width:66%;aspect-ratio:304/259;display:grid;align-content:center;gap:5vw;border:2px solid #4a8fe5;border-radius:8vw;background:#1b3149;margin:4vw auto 6vw;padding:4vw;color:#64c7da}
+.board div{display:flex;justify-content:space-between;border-bottom:2px solid #426995;padding-bottom:1vw}
+.board b{color:#4cc96a}
+.board div:nth-child(2) b{color:#ff7479}
+.hits{width:83%;aspect-ratio:334/147;background:url(img/box-de-acertos.png) center/contain no-repeat;display:grid;place-content:center;font-size:4vw}
+.hits b{font-size:13vw}
+nav{background:#1e1f33;display:flex;width:94%;justify-content:space-between}
+nav button{font-size:2.9vw;display:flex;align-items:center;gap:1vw;height:13vw}
+nav span{font:7vw Arial;color:#8992ff}
+@media(prefers-reduced-motion:reduce){*,:before{animation:none!important;transition:none!important}}

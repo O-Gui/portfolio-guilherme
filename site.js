@@ -4,6 +4,13 @@ function aplicarCapa(el, capa) {
   el.style.cssText = ''
   el.hidden = !capa
   if (!capa) return
+  // Cada banner exibe 654 px da arte de 2007 px, sem as divisórias.
+  if (capa.imagem) {
+    el.style.backgroundImage = 'url("' + capa.imagem + '")'
+    el.style.backgroundSize = (2007 / 654 * 100) + '% auto'
+    el.style.backgroundPosition = ((capa.centro - 327) / (2007 - 654) * 100) + '% center'
+    return
+  }
   if (typeof capa === 'string') {
     el.style.backgroundImage = 'url("' + capa + '")'
     return
@@ -23,44 +30,63 @@ function detalhes({nome,texto,capa,url}) {
   $('#externo').href = url || ''
   modal.showModal()
 }
+const movimentoBanner = matchMedia('(any-hover:hover) and (prefers-reduced-motion:no-preference)')
+function prepararBanner(card) {
+  const arte = card.querySelector('.art')
+  function mover(event) {
+    if (!movimentoBanner.matches || event.pointerType !== 'mouse') return
+    const box = card.getBoundingClientRect()
+    const x = 2 * (event.clientX - box.left) / box.width - 1
+    const y = Math.min(1, 2 * (event.clientY - box.top) / arte.offsetHeight - 1)
+    arte.style.setProperty('--yaw', x * 5 + 'deg')
+    arte.style.setProperty('--pitch', -y * 4 + 'deg')
+    arte.style.setProperty('--roll', x * 1.4 + 'deg')
+    arte.classList.add('ativa')
+  }
+  const parar = () => arte.classList.remove('ativa')
+  card.addEventListener('pointerenter', mover)
+  card.addEventListener('pointermove', mover)
+  card.addEventListener('pointerleave', parar)
+  card.addEventListener('pointercancel', parar)
+  window.addEventListener('blur', parar)
+  movimentoBanner.addEventListener('change', parar)
+}
 function listar(lista, grade) {
-  lista.forEach((item, i) => {
+  lista.forEach(item => {
     const card = document.createElement('button')
     card.innerHTML = '<div class="art"></div><h3></h3><small></small>'
     aplicarCapa(card.firstChild, item.banner || item.capa)
-    card.querySelector('h3').textContent = (item.tipo ? String(i+1).padStart(2,'0')+' / ' : '') + item.nome
+    card.querySelector('h3').textContent = item.curto || item.nome
     card.lastChild.textContent = item.tipo || ''
     card.onclick = () => {
-      if (item.galeria) location.href = 'galeria.html#' + item.galeria
+      if (item.id) location.href = 'projeto.html#' + item.id
+      else if (item.galeria) location.href = 'galeria.html#' + item.galeria
       else detalhes(item)
     }
+    prepararBanner(card)
     grade.append(card)
   })
 }
 listar(projetos,$('#dev'))
 listar(criativos,$('#arte'))
 $('#total').textContent = '[ '+String(projetos.length).padStart(2,'0')+' ]'
+const faixa = $('#ferramentas')
+const lista = document.createElement('div')
 for (const nome of tecnologias) {
   const tag = document.createElement('span')
   tag.textContent = nome
-  $('#stack').append(tag)
+  lista.append(tag)
+}
+const copia = lista.cloneNode(true)
+copia.setAttribute('aria-hidden','true')
+faixa.append(lista,copia)
+$('#pausa-tools').onclick = event => {
+  const parado = faixa.classList.toggle('parado')
+  event.currentTarget.setAttribute('aria-label', parado ? 'Retomar carrossel' : 'Pausar carrossel')
 }
 $('#sobre').onclick = () => detalhes({nome:'Sobre mim',texto:bio})
 $('#fechar').onclick = () => modal.close()
 modal.onclick = e => {if(e.target === modal) modal.close()}
-const aviso = () => detalhes({nome:'Contato',texto:'Os canais de contato ainda serão adicionados a esta prévia.'})
-for (const [nome,valor] of Object.entries(contatos)) {
-  const link = document.createElement(valor ? 'a' : 'button')
-  link.textContent = nome
-  if (valor) link.href = nome === 'E-mail' ? 'mailto:'+valor : valor
-  else link.onclick = aviso
-  $('#links').append(link)
-}
-$('#falar').onclick = () => {
-  const destino = contatos['E-mail'] ? 'mailto:'+contatos['E-mail'] : Object.values(contatos).find(Boolean)
-  if (destino) location.href = destino
-  else aviso()
-}
 let d = 'M0 28'
 for (let x=0; x<=1500; x+=3) {
   const y = 28+10*Math.sin(x/103)+6*Math.cos(x/28)+Math.random()*9+2*Math.sin(x/5)

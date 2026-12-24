@@ -7,12 +7,6 @@
 <rect width="308" height="124" fill="url(#grid)"/>
 <g transform="rotate(-9 154 62)" stroke="#ceff00" stroke-width="3" fill="#111">
 
- <path d="M-4 29H312M-4 95H312" stroke-dasharray="10 6" stroke-width="6"/>
- <path d="M-5 41H318M-5 83H318"/>
- <g fill="none" stroke="#fff" stroke-width="4">
- <path d="M17 56V68M25 52V72M33 46V78M41 51V73M49 57V67M57 54V70M65 49V75M73 56V68M81 59V65M89 53V71M97 57V67"/>
- <path d="M212 54V70M220 57V67M228 50V74M236 47V77M244 53V71M252 57V67M260 54V70M268 49V75M276 52V72M284 58V66"/>
- </g>
  <rect x="121" y="29" width="66" height="66" rx="14" fill="#ceff00"/>
  <path d="M143 42L176 62L143 82Z" stroke="#111" stroke-linejoin="round"/>
 </g>

@@ -1,19 +1,21 @@
 // Troque a lista de coordenadas de cada capa por um arquivo, por exemplo capa: "assets/meu-site.webp".
 // Para adicionar um link, inclua url: "https://..." no projeto.
 const projetos = [
-  {nome:'Forma', banner:'assets/web.svg', tipo:'Desenvolvimento web', capa:[36,737,308,351], texto:'Site conceito para um escritório de arquitetura. A navegação privilegia as fotografias e organiza as obras por projeto.'},
-  {nome:'Pulse', banner:'assets/mobile.svg', tipo:'Aplicativo mobile', capa:[360,737,307,351], texto:'Protótipo de aplicativo de treinos com metas semanais e gráficos de progresso.'},
-  {nome:'Eclipse', banner:'assets/jogos.svg', tipo:'Jogo 2D', capa:[683,737,306,351], texto:'Conceito de jogo de plataforma em pixel art. O jogador explora ruínas sob um eclipse.'}
+  {id:'gameplay',nome:'GamePlay',titulo:'Web — GamePlay',banner:{imagem:'assets/projetos-trio.png',centro:331},tipo:'Aplicação web',texto:'O projeto simula uma plataforma voltada à comunidade gamer, desenvolvida para conectar jogadores, organizar partidas e facilitar a interação entre amigos em diferentes jogos.'},
+  {id:'unicarona',nome:'UniCarona',titulo:'Aplicativo — UniCarona',banner:{imagem:'assets/projetos-trio.png',centro:1003},tipo:'Aplicativo mobile',texto:'Aplicativo de mobilidade universitária desenvolvido para conectar estudantes que compartilham trajetos semelhantes, facilitando o oferecimento e a solicitação de caronas, reduzindo custos de transporte e incentivando a mobilidade colaborativa.'},
+  {id:'six-seven',nome:'Six Seven: Aura Farming',titulo:'Jogo — Six Seven: Aura Farming',curto:'Six Seven',banner:{imagem:'assets/projetos-trio.png',centro:1676},tipo:'Jogo de ritmo',texto:'Jogo musical mobile desenvolvido pelo estúdio independente UNWAKE Studio, que combina ritmo, reflexos, precisão e humor inspirado na cultura da internet. O jogador precisa acompanhar as batidas das músicas para superar desafios e desbloquear novas fases.'}
 ]
 const criativos = [
   {nome:'Design gráfico', banner:'assets/design.svg', capa:'assets/galeria/rio.jpg', galeria:'design', texto:'Identidades visuais, cartazes e peças para redes sociais.'},
   {nome:'Ilustração', banner:'assets/ilustracao.svg', capa:'assets/galeria/pudge3.jpg', galeria:'ilustracao', texto:'Personagens, desenhos em preto e branco e ilustrações digitais.'},
   {nome:'Edição de vídeo', banner:'assets/video.svg', galeria:'videos', capa:[683,1336,306,124], texto:'Montagem, cortes e ritmo para vídeos de campanha e conteúdo digital.'},
-  {nome:'Automação de processos', capa:'assets/automacao.svg', texto:'Integro ferramentas para automatizar tarefas repetitivas, como registrar respostas de formulários em planilhas e enviar notificações.'}
+  {nome:'Automação de processos', capa:'assets/automacao.svg', texto:'Desenvolvo soluções que automatizam tarefas repetitivas e otimizam fluxos de trabalho, reduzindo erros manuais e aumentando a produtividade.'}
 ]
-const tecnologias = ['React','Next.js','TypeScript','Node.js','Figma']
-const bio = 'Sou Guilherme, desenvolvedor de sites, aplicativos e jogos. Também trabalho com design gráfico, ilustração e edição de vídeo.'
-const contatos = {GitHub:'', LinkedIn:'', 'E-mail':''}
+const tecnologias = [
+  'TypeScript','JavaScript','Python','Java','React','React Native','Expo','Node.js',
+  'NestJS','Prisma','PostgreSQL','MySQL','Docker','Git','GitHub','VS Code',
+  'Power Automate','n8n','Power BI','Figma','Photoshop','Illustrator'
+]
+const bio = `Sou Guilherme, estudante de Engenharia de Software e desenvolvedor apaixonado por tecnologia, arte e criatividade. Desenvolvo sites e aplicativos e, mais recentemente, comecei a explorar o universo do desenvolvimento de jogos, combinando programação e design para criar experiências digitais com identidade própria.
 
-
-
+Minha trajetória também passa pelo design gráfico, pela ilustração e pela edição de vídeo, habilidades que influenciam diretamente a maneira como idealizo e desenvolvo meus projetos.`
