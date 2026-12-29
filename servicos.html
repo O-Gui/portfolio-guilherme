@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desenvolvimento e Design gráfico · Serviços — Guilherme Basilio</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="servicos.css">
+<script defer src="floresta.js"></script>
+<script defer src="recife.js"></script>
+</head>
+<body class="paper">
+<header>
+  <a class="brand" href="index.html" aria-label="Início">G/*</a>
+  <a href="index.html#servicos">← Voltar ao portfólio</a>
+</header>
+<main>
+  <div class="fase"><strong>FASE 01</strong> Serviços / Floresta</div>
+  <h1>Desenvolvimento</h1>
+  <p id="comando">Pule os obstáculos e o monstrinho para chegar à moeda.</p>
+  <button id="jogo" type="button" aria-describedby="comando" disabled>
+    <canvas width="1024" height="324" aria-hidden="true"></canvas>
+    <span id="cortina"><strong id="iniciar">Carregando…</strong></span>
+  </button>
+  <div class="controles">
+    <span><kbd>Espaço</kbd> ou clique para pular</span>
+    <button id="beneficios">Ver benefícios sem jogar ↗</button>
+  </div>
+  <article id="design" aria-labelledby="titulo-design">
+    <div class="fase"><strong>FASE 02</strong> Serviços / Recife</div>
+    <h2 id="titulo-design">Design gráfico</h2>
+    <p id="dica-recife">Impulsione o nadador para a frente e para cima. Salte da água para pegar a moeda.</p>
+    <button id="recife" type="button" aria-describedby="dica-recife" disabled>
+      <canvas width="1024" height="324" aria-hidden="true"></canvas>
+      <span id="cortina-recife"><strong id="iniciar-recife">Carregando…</strong></span>
+    </button>
+    <div class="controles">
+      <span><kbd>Espaço</kbd> ou clique para nadar</span>
+      <button id="beneficios-recife">Ver benefícios sem jogar ↗</button>
+    </div>
+  </article>
+</main>
+<dialog aria-labelledby="resultado">
+  <button id="sair" aria-label="Fechar">×</button>
+  <strong id="resultado">Fase concluída!</strong>
+  <h2>Desenvolvimento</h2>
+  <p>Qual obstáculo atrapalha seu projeto?</p>
+  <p>Um site pode trazer novos clientes até você. Um aplicativo sob medida pode simplificar pedidos, agendamentos e outras tarefas da sua equipe.</p>
+  <p>Desenvolvo soluções que acompanham o crescimento do seu negócio.</p>
+  <a class="contato" href="mailto:guilhermebasilio.dev@gmail.com?subject=Projeto%20de%20desenvolvimento">Conversar sobre meu projeto ↗</a>
+  <button id="voltar">Voltar à fase</button>
+</dialog>
+<dialog id="premio" aria-labelledby="vitoria conquista">
+  <div class="faixa">
+    <span class="moeda" aria-hidden="true"></span>
+    <b id="vitoria">FASE CONCLUÍDA!</b>
+    <button type="button" aria-label="Fechar recompensa" autofocus>×</button>
+  </div>
+  <div class="recompensa">
+    <h2 id="conquista">OBSTÁCULOS SUPERADOS!</h2>
+    <p>Assim como nesta fase, seu negócio também enfrenta obstáculos. Um site, aplicativo ou sistema desenvolvido sob medida pode transformar essas dificuldades em oportunidades.</p>
+    <b>O que você desbloqueia:</b>
+    <ul>
+      <li>Maior presença e credibilidade digital.</li>
+      <li>Soluções personalizadas para suas necessidades.</li>
+      <li>Mais eficiência e possibilidades de crescimento.</li>
+    </ul>
+    <a href="index.html#contato" target="_blank" rel="noopener" aria-label="Quero desenvolver uma ideia (abre em nova aba)">QUERO DESENVOLVER UMA IDEIA ↗</a>
+  </div>
+</dialog>
+<dialog id="premio-recife" aria-labelledby="estado-recife chamada-recife">
+  <div class="faixa">
+    <span class="moeda" aria-hidden="true"></span>
+    <b id="estado-recife">DESIGN GRÁFICO</b>
+    <button type="button" aria-label="Fechar" autofocus>×</button>
+  </div>
+  <div class="recompensa">
+    <h2 id="chamada-recife">EMERJA E DESTAQUE-SE!</h2>
+    <p>Em um oceano de marcas disputando atenção, uma identidade visual profissional pode ser a diferença entre ser lembrado e passar despercebido.</p>
+    <b>O que você desbloqueia:</b>
+    <ul>
+      <li>Uma identidade visual marcante e profissional.</li>
+      <li>Maior reconhecimento e credibilidade para sua marca.</li>
+      <li>Diferenciação diante da concorrência.</li>
+    </ul>
+    <a href="index.html#contato" target="_blank" rel="noopener" aria-label="Quero destacar minha marca (abre em nova aba)">QUERO DESTACAR MINHA MARCA ↗</a>
+  </div>
+</dialog>
+</body>
+</html>

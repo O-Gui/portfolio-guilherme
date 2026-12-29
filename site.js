@@ -249,3 +249,119 @@ window.addEventListener('pageshow',agendarCentro)
 document.addEventListener('visibilitychange',agendarCentro)
 document.fonts.ready.then(agendarCentro)
 configurarToque()
+
+// A cópia mascarada acompanha a onda sem deslocar o texto no fluxo da página.
+function prepararOnda(titulo, comSeta = false) {
+  const frase = titulo.textContent
+  const linha = document.createElement('span')
+  linha.setAttribute('aria-hidden','true')
+  let indice = 0
+  for (const texto of frase.split(' ')) {
+    const palavra = document.createElement('span')
+    palavra.className = 'palavra'
+    for (const caractere of texto) {
+      const letra = document.createElement('span')
+      letra.className = 'letra'
+      letra.textContent = caractere
+      letra.style.setProperty('--atraso', (indice++ * 36) + 'ms')
+      palavra.append(letra)
+    }
+    if (linha.childNodes.length) linha.append(' ')
+    linha.append(palavra)
+  }
+  titulo.setAttribute('aria-label',frase)
+  if (comSeta) {
+    const seta = document.createElement('span')
+    seta.className = 'letra seta-contato'
+    seta.style.setProperty('--atraso', (indice * 36) + 'ms')
+    linha.append(seta)
+    titulo.replaceChildren(linha)
+    return
+  }
+  const luz = linha.cloneNode(true)
+  luz.className = 'luz-onda'
+  titulo.replaceChildren(linha,luz)
+}
+prepararOnda($('#titulo-servicos'))
+
+// Só as fases disponíveis abrem o jogo. As demais áreas mantêm o modal.
+const servicos = [
+  {nome:'Desenvolvimento', destino:'servicos.html', animacao:{arquivo:'dev', quadros:6, duracao:0.6}, beneficio:'Tire sua ideia do papel.', texto:'Desenvolvo sites, aplicativos e jogos, da interface à programação das funcionalidades.'},
+  {...criativos[0], destino:'servicos.html#design', animacao:{arquivo:'design', quadros:12, duracao:1.2}, beneficio:'Fortaleça sua marca.'},
+  {...criativos[1], animacao:{arquivo:'arte', quadros:15, duracao:1.5}, beneficio:'Dê vida às suas ideias.'},
+  {...criativos[2], animacao:{arquivo:'video', quadros:12, duracao:1.2}, beneficio:'Capture a atenção.'},
+  {...criativos[3], animacao:{arquivo:'auto', quadros:17, duracao:1.5, virada:true}, beneficio:'Economize tempo.'}
+]
+servicos.forEach(item => {
+  const card = document.createElement(item.destino ? 'a' : 'button')
+  if (item.destino) card.href = item.destino
+  else {
+    card.type = 'button'
+    card.setAttribute('aria-haspopup','dialog')
+    card.onclick = () => detalhes({nome:item.nome, texto:item.texto})
+  }
+  card.className = 'servico'
+  card.innerHTML = `<span class="personagem" aria-hidden="true"></span>
+    <span class="nome"></span><span class="beneficio"></span>
+    <span class="seta-servico" aria-hidden="true">↗</span>`
+  card.querySelector('.nome').textContent = item.nome
+  card.querySelector('.beneficio').textContent = item.beneficio
+  const personagem = card.querySelector('.personagem')
+  const {arquivo, quadros, duracao, virada} = item.animacao
+  personagem.style.setProperty('--folha-animacao', 'url(assets/servico-' + arquivo + '.webp)')
+  personagem.style.setProperty('--altura-animacao', (quadros + 1) * 100 + '%')
+  personagem.style.setProperty('--quadros', quadros)
+  personagem.style.setProperty('--duracao', duracao + 's')
+  if (virada) personagem.classList.add('virada')
+  $('#areas').append(card)
+})
+prepararOnda($('#falar'), true)
+
+function prepararContato() {
+  const botao = $('#copiar-email')
+  const aviso = $('#aviso-email')
+  const campo = aviso.querySelector('input')
+  let fechar
+  function posicionar() {
+    const alvo = botao.getBoundingClientRect()
+    const largura = document.documentElement.clientWidth
+    const altura = window.innerHeight
+    const acima = alvo.top - aviso.offsetHeight - 12
+    aviso.style.left = Math.max(12, Math.min(alvo.right - aviso.offsetWidth, largura - aviso.offsetWidth - 16)) + 'px'
+    aviso.style.top = Math.max(12, Math.min(acima >= 12 ? acima : alvo.bottom + 12, altura - aviso.offsetHeight - 16)) + 'px'
+  }
+  campo.addEventListener('click', () => campo.select())
+  aviso.addEventListener('toggle', () => {
+    const aberto = aviso.matches(':popover-open')
+    botao.setAttribute('aria-expanded', String(aberto))
+    if (aberto) {
+      window.addEventListener('resize', posicionar)
+      window.addEventListener('scroll', posicionar)
+    } else {
+      clearTimeout(fechar)
+      window.removeEventListener('resize', posicionar)
+      window.removeEventListener('scroll', posicionar)
+    }
+  })
+  botao.addEventListener('click', async () => {
+    let copiado = false
+    try {
+      await navigator.clipboard.writeText(campo.value)
+      copiado = true
+    } catch {
+      // Sem permissão, manter o endereço disponível para seleção manual.
+    }
+    $('#resultado-email').textContent = copiado ? '✓ E-MAIL COPIADO!' : 'COPIE O E-MAIL'
+    aviso.querySelector('p').textContent = copiado
+      ? 'O endereço foi copiado para sua área de transferência.'
+      : 'A cópia automática falhou. Selecione o endereço e copie manualmente.'
+    aviso.showPopover({source: botao})
+    posicionar()
+    campo.setAttribute('aria-describedby','resultado-email')
+    campo.focus({preventScroll:true})
+    campo.select()
+    clearTimeout(fechar)
+    fechar = setTimeout(() => aviso.hidePopover(), 4000)
+  })
+}
+prepararContato()
