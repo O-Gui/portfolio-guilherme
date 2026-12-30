@@ -206,15 +206,64 @@ document.addEventListener('visibilitychange', atualizarLuzes)
 reduzir.addEventListener('change', atualizarLuzes)
 atualizarLuzes()
 
+// No toque, uma prévia curta apresenta a troca. Um toque alterna a palavra.
+const titulos = document.querySelectorAll('.troca')
+let previa, retorno
+function cancelarPrevia() {
+  clearTimeout(previa)
+  clearTimeout(retorno)
+  for (const titulo of titulos) titulo.classList.remove('previa')
+}
+for (const titulo of titulos) {
+  titulo.addEventListener('click', () => {
+    if (!toque.matches) return
+    const aberto = titulo.matches('.previa,.alternado')
+    cancelarPrevia()
+    titulo.classList.toggle('alternado', !aberto)
+  })
+}
+document.fonts.ready.then(() => {
+  if (!toque.matches || reduzir.matches || scrollY > 40 || document.hidden) return
+  previa = setTimeout(() => {
+    if (scrollY > 40 || document.hidden || reduzir.matches || !toque.matches) return
+    for (const titulo of titulos) titulo.classList.add('previa')
+    retorno = setTimeout(cancelarPrevia, 2400)
+  }, 2600)
+})
+
+// O retrato reage à posição do toque sem capturar o gesto de rolagem.
+let soltarFoto
+hit.addEventListener('click', e => {
+  if (!toque.matches || reduzir.matches) return
+  const box = hit.getBoundingClientRect()
+  const lado = e.clientX < box.left + box.width / 2 ? -1 : 1
+  scene.style.setProperty('--yaw', lado * 9 + 'deg')
+  scene.style.setProperty('--pitch', '-4deg')
+  scene.style.setProperty('--roll', lado * 3 + 'deg')
+  scene.classList.add('active')
+  clearTimeout(soltarFoto)
+  soltarFoto = setTimeout(repousar, 1150)
+})
+
 // A posição é medida no botão imóvel. A pequena margem evita trocas na divisa.
 const cards = [...document.querySelectorAll('.grid button')]
 let atual = null, quadro = 0
 function atualizarCentro() {
   quadro = 0
-  const centro = innerHeight / 2
-  const limite = centro * .55
+  const meio = innerHeight / 2
+  // Perto do rodapé, o último banner não consegue alcançar o meio da tela.
+  const restante = toque.matches ? document.documentElement.scrollHeight - scrollY - innerHeight : meio
+  const centro = meio + Math.max(0, meio * .45 - Math.max(0, restante))
+  const limite = meio * .55
   let escolhido = null, menor = Infinity, desvio = 0
   if (toque.matches && !document.hidden) {
+    if (!reduzir.matches) {
+      const foto = hit.getBoundingClientRect()
+      if (foto.bottom > 0 && foto.top < innerHeight) {
+        const pos = Math.max(-1, Math.min(1, (foto.top + foto.height / 2 - meio) / meio))
+        scene.style.setProperty('--giro', (pos * 4).toFixed(2) + 'deg')
+      }
+    }
     for (const card of cards) {
       const {top,bottom,height} = card.getBoundingClientRect()
       const visivel = Math.min(innerHeight,bottom) - Math.max(0,top)
@@ -232,14 +281,20 @@ function atualizarCentro() {
     atual?.classList.remove('central')
     atual = escolhido
     atual?.classList.add('central')
+    const arte = atual?.querySelector('.art')
+    if (arte) refletir(arte)
   }
-  if (atual) atual.style.setProperty('--angulo', (desvio / limite * 3).toFixed(2) + 'deg')
+  if (atual?.matches('.grid button')) atual.style.setProperty('--angulo', (desvio / limite * 3).toFixed(2) + 'deg')
 }
 function agendarCentro() {
   if (!quadro) quadro = requestAnimationFrame(atualizarCentro)
 }
 function configurarToque() {
   window.removeEventListener('scroll',agendarCentro)
+  if (!toque.matches) {
+    cancelarPrevia()
+    for (const titulo of titulos) titulo.classList.remove('alternado')
+  }
   if (toque.matches) window.addEventListener('scroll',agendarCentro,{passive:true})
   agendarCentro()
 }
@@ -288,9 +343,9 @@ prepararOnda($('#titulo-servicos'))
 const servicos = [
   {nome:'Desenvolvimento', destino:'servicos.html', animacao:{arquivo:'dev', quadros:6, duracao:0.6}, beneficio:'Tire sua ideia do papel.', texto:'Desenvolvo sites, aplicativos e jogos, da interface à programação das funcionalidades.'},
   {...criativos[0], destino:'servicos.html#design', animacao:{arquivo:'design', quadros:12, duracao:1.2}, beneficio:'Fortaleça sua marca.'},
-  {...criativos[1], animacao:{arquivo:'arte', quadros:15, duracao:1.5}, beneficio:'Dê vida às suas ideias.'},
-  {...criativos[2], animacao:{arquivo:'video', quadros:12, duracao:1.2}, beneficio:'Capture a atenção.'},
-  {...criativos[3], animacao:{arquivo:'auto', quadros:17, duracao:1.5, virada:true}, beneficio:'Economize tempo.'}
+  {...criativos[1], destino:'servicos.html?v=3#ilustracao', animacao:{arquivo:'arte', quadros:15, duracao:1.5}, beneficio:'Dê vida às suas ideias.'},
+  {...criativos[2], destino:'servicos.html?v=4#video', animacao:{arquivo:'video', quadros:12, duracao:1.2}, beneficio:'Capture a atenção.'},
+  {...criativos[3], destino:'servicos.html?v=5#automacao', animacao:{arquivo:'auto', quadros:17, duracao:1.5, virada:true}, beneficio:'Economize tempo.'}
 ]
 servicos.forEach(item => {
   const card = document.createElement(item.destino ? 'a' : 'button')
@@ -313,6 +368,12 @@ servicos.forEach(item => {
   personagem.style.setProperty('--quadros', quadros)
   personagem.style.setProperty('--duracao', duracao + 's')
   if (virada) personagem.classList.add('virada')
+  // Hover real apenas com mouse, para não manter um card tocado aceso.
+  card.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') card.classList.add('mouse')
+  })
+  card.addEventListener('pointerleave', () => card.classList.remove('mouse'))
+  cards.push(card)
   $('#areas').append(card)
 })
 prepararOnda($('#falar'), true)

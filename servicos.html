@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Desenvolvimento e Design gráfico · Serviços — Guilherme Basilio</title>
+<title>Desenvolvimento, Design gráfico, Ilustração, Edição de vídeo e Automação · Serviços — Guilherme Basilio</title>
 <link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="servicos.css">
+<link rel="stylesheet" href="servicos.css?v=toque-1">
 <script defer src="floresta.js"></script>
-<script defer src="recife.js"></script>
+<script defer src="recife.js?v=3"></script>
+<script defer src="caderno.js?v=5"></script>
+<script defer src="timeline.js"></script>
+<script defer src="fabrica.js?v=2"></script>
 </head>
 <body class="paper">
 <header>
@@ -24,6 +27,7 @@
   </button>
   <div class="controles">
     <span><kbd>Espaço</kbd> ou clique para pular</span>
+      <span class="dica-toque">Toque para pular</span>
     <button id="beneficios">Ver benefícios sem jogar ↗</button>
   </div>
   <article id="design" aria-labelledby="titulo-design">
@@ -36,9 +40,76 @@
     </button>
     <div class="controles">
       <span><kbd>Espaço</kbd> ou clique para nadar</span>
+      <span class="dica-toque">Toque para nadar</span>
       <button id="beneficios-recife">Ver benefícios sem jogar ↗</button>
     </div>
   </article>
+  <article id="ilustracao" aria-labelledby="titulo-ilustracao">
+    <div class="fase"><strong>FASE 03</strong> Serviços / Caderno</div>
+    <h2 id="titulo-ilustracao">Ilustração</h2>
+    <p id="dica-caderno">Mantenha pressionado para desenhar a ponte. Leve o personagem até a moeda sem deixar falhas no traço.</p>
+    <button id="caderno" type="button" aria-describedby="dica-caderno" disabled>
+      <canvas width="1024" height="324" aria-hidden="true"></canvas>
+      <span id="cortina-caderno"><strong id="iniciar-caderno">Carregando…</strong></span>
+    </button>
+    <div class="controles">
+      <span>Segure <kbd>Espaço</kbd> ou o botão do mouse para desenhar</span>
+      <span class="dica-toque">Mantenha o dedo na tela para desenhar</span>
+      <button id="beneficios-caderno">Ver benefícios sem jogar ↗</button>
+    </div>
+  </article>
+  <article id="video" aria-labelledby="titulo-video">
+    <div class="fase"><strong>FASE 04</strong> Serviços / Timeline</div>
+    <h2 id="titulo-video">Edição de vídeo</h2>
+    <p id="dica-video">Dê dois cortes em cada botão de play para abrir caminho até a moeda.</p>
+    <button id="timeline" type="button" aria-describedby="dica-video" disabled>
+      <canvas width="1024" height="324" aria-hidden="true"></canvas>
+      <span id="cortina-video"><strong id="iniciar-video">Carregando…</strong></span>
+    </button>
+    <div class="controles">
+      <span><kbd>Espaço</kbd> ou clique para cortar</span>
+      <span class="dica-toque">Toque duas vezes em cada parada</span>
+      <button id="beneficios-video">Ver benefícios sem jogar ↗</button>
+    </div>
+  </article>
+  <article id="automacao" aria-labelledby="titulo-automacao">
+    <div class="fase"><strong>FASE 05</strong> Serviços / Fábrica</div>
+    <h2 id="titulo-automacao">Automação de processos</h2>
+    <p id="dica-fabrica">A cada clique ou toque, a esteira avança um trecho. Leve o personagem até a moeda.</p>
+    <button id="fabrica" type="button" aria-describedby="dica-fabrica" disabled>
+      <canvas width="1024" height="324" aria-hidden="true"></canvas>
+      <span id="cortina-fabrica"><strong id="iniciar-fabrica">Carregando…</strong></span>
+    </button>
+    <div class="controles">
+      <span><kbd>Espaço</kbd> ou clique para avançar</span>
+      <span class="dica-toque">Toque para avançar a esteira</span>
+      <button id="beneficios-fabrica">Ver benefícios sem jogar ↗</button>
+    </div>
+  </article>
+  <section id="stack-jogos" aria-labelledby="titulo-stack">
+    <div class="stack-topo">
+      <h2 id="titulo-stack">Stack dos minijogos</h2>
+      <svg viewBox="0 0 32 18" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor">
+        <path d="M5 1h7v2h8V1h7v2h2v3h1v4h1v6h-2v1h-4v-2h-2v-2H9v2H7v2H3v-1H1v-6h1V6h1V3h2Z"/>
+        <path fill="#111" d="M7 5h2v2h2v2H9v2H7V9H5V7h2zm14 3h3v3h-3zm4-3h3v3h-3zM14 9h4v1h-4z"/>
+      </svg>
+    </div>
+    <dl>
+      <div>
+        <dt>HTML5 + CSS3</dt>
+        <dd>Organizam as cinco fases e adaptam os controles e as recompensas à tela do jogador.</dd>
+      </div>
+      <div>
+        <dt>JavaScript</dt>
+        <dd>Converte cliques, toques e teclas em ações e calcula saltos, colisões e o avanço da esteira.</dd>
+      </div>
+      <div>
+        <dt>Canvas 2D</dt>
+        <dd>Desenha cada quadro do jogo, da ponte que nasce na ponta do lápis às engrenagens da fábrica.</dd>
+      </div>
+    </dl>
+    <div class="stack-arte"><strong>Pixel art</strong> <span>Sprites em PNG</span> <span>Cenários em WebP e SVG</span></div>
+  </section>
 </main>
 <dialog aria-labelledby="resultado">
   <button id="sair" aria-label="Fechar">×</button>
@@ -84,6 +155,60 @@
       <li>Diferenciação diante da concorrência.</li>
     </ul>
     <a href="index.html#contato" target="_blank" rel="noopener" aria-label="Quero destacar minha marca (abre em nova aba)">QUERO DESTACAR MINHA MARCA ↗</a>
+  </div>
+</dialog>
+<dialog id="premio-caderno" aria-labelledby="estado-caderno chamada-caderno">
+  <div class="faixa">
+    <span class="moeda" aria-hidden="true"></span>
+    <b id="estado-caderno">ILUSTRAÇÃO</b>
+    <button type="button" aria-label="Fechar" autofocus>×</button>
+  </div>
+  <div class="recompensa">
+    <h2 id="chamada-caderno">VAMOS TRAÇAR NOVOS CAMINHOS!</h2>
+    <p>Assim como nesta fase, um simples traço pode abrir novas possibilidades. A ilustração transforma ideias em imagens únicas, capazes de transmitir emoções, contar histórias e criar conexões.</p>
+    <b>O que você desbloqueia:</b>
+    <ul>
+      <li>Ilustrações exclusivas e personalizadas.</li>
+      <li>Liberdade criativa para materializar suas ideias.</li>
+      <li>Comunicação visual autêntica e cheia de personalidade.</li>
+    </ul>
+    <a href="index.html#contato" target="_blank" rel="noopener" aria-label="Quero dar vida à minha ideia (abre em nova aba)">QUERO DAR VIDA À MINHA IDEIA ↗</a>
+  </div>
+</dialog>
+<dialog id="premio-video" aria-labelledby="estado-video chamada-video">
+  <div class="faixa">
+    <span class="moeda" aria-hidden="true"></span>
+    <b id="estado-video">EDIÇÃO DE VÍDEO</b>
+    <button type="button" aria-label="Fechar" autofocus>×</button>
+  </div>
+  <div class="recompensa">
+    <h2 id="chamada-video">CADA CORTE FAZ A DIFERENÇA!</h2>
+    <p>Um bom vídeo vai além das imagens gravadas. Ritmo, narrativa e edição transformam segundos de atenção em oportunidades de conquistar seu público.</p>
+    <b>O que você desbloqueia:</b>
+    <ul>
+      <li>Conteúdos mais dinâmicos e envolventes.</li>
+      <li>Maior potencial de engajamento e retenção do público.</li>
+      <li>Comunicação audiovisual com qualidade profissional.</li>
+    </ul>
+    <a href="index.html#contato" target="_blank" rel="noopener" aria-label="Quero transformar meu conteúdo (abre em nova aba)">QUERO TRANSFORMAR MEU CONTEÚDO ↗</a>
+  </div>
+</dialog>
+<dialog id="premio-fabrica" aria-labelledby="estado-fabrica chamada-fabrica">
+  <div class="faixa">
+    <span class="moeda" aria-hidden="true"></span>
+    <b id="estado-fabrica">AUTOMAÇÃO</b>
+    <button type="button" aria-label="Fechar" autofocus>×</button>
+  </div>
+  <div class="recompensa">
+    <h2 id="chamada-fabrica">E SE VOCÊ NÃO PRECISASSE CLICAR TANTO?</h2>
+    <p>Você precisou de vários cliques para chegar até aqui. Agora imagine quantas tarefas repetitivas realiza diariamente e quanto tempo poderia economizar se elas fossem automatizadas.</p>
+    <b>O que você desbloqueia:</b>
+    <ul>
+      <li>Economia de tempo e recursos.</li>
+      <li>Redução de erros e retrabalho.</li>
+      <li>Mais produtividade e liberdade para focar no que realmente importa.</li>
+    </ul>
+    <a href="index.html#contato" target="_blank" rel="noopener" aria-label="Quero automatizar meus processos (abre em nova aba)">QUERO AUTOMATIZAR MEUS PROCESSOS ↗</a>
   </div>
 </dialog>
 </body>

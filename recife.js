@@ -51,6 +51,12 @@
   jogo.addEventListener('click',trocar,true)
   jogo.addEventListener('keydown',trocar,true)
 
+  // O caderno compartilha a mesma regra de troca entre partidas.
+  document.addEventListener('iniciar-caderno',evento=>{
+    trocar(evento)
+    if(!evento.defaultPrevented) pararFloresta()
+  })
+
   function comando(){
     if(area.disabled || poseFinal || document.querySelector('dialog[open]')) return
     if(estado==='espera'){
